@@ -1,0 +1,4 @@
+.env
+.venv/
+__pycache__/
+login-demo/node_modules/

@@ -1,0 +1,10 @@
+{
+  "name": "login-demo",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --no-color"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
