@@ -1,0 +1,1 @@
+Fixed login email normalization to trim whitespace and compare addresses case-insensitively. `npm test` passes: 2 tests.

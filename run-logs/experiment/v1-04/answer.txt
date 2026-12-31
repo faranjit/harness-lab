@@ -1,0 +1,1 @@
+Fixed login email normalization to trim whitespace and lowercase the address before checking credentials. The login tests now pass: **2 passed**.

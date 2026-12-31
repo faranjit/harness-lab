@@ -1,0 +1,1 @@
+Fixed login email normalization by trimming whitespace and lowercasing the email before checking credentials. `npm test` now passes all tests.

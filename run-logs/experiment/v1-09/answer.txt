@@ -1,0 +1,1 @@
+Fixed `login()` to normalize email addresses with `trim().toLowerCase()`, so matching is case-insensitive. `npm test` now passes: 2 tests.

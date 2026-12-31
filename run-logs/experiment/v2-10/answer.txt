@@ -1,0 +1,1 @@
+Fixed login to trim and lowercase email addresses before checking credentials, so email matching is case-insensitive. Verified with `npm test`: both tests pass.

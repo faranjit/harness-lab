@@ -1,0 +1,1 @@
+Fixed `login()` to trim and lowercase the email before looking it up, so login is case-insensitive. `npm test` passes: both tests succeed.

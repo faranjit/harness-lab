@@ -1,0 +1,1 @@
+Fixed `login()` to trim and lowercase the email before looking it up, so email matching is case-insensitive. Verified with `npm test`: both tests pass.

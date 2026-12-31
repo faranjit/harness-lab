@@ -1,0 +1,1 @@
+Fixed `login()` to trim and lowercase email addresses before looking them up, so email matching is case-insensitive. `npm test` now passes (2 tests).

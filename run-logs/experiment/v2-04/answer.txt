@@ -1,0 +1,1 @@
+Fixed the login failure by normalizing the email to lowercase after trimming it. `npm test` now passes: 2 tests passed.

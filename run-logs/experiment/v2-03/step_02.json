@@ -1,0 +1,160 @@
+{
+  "step": 2,
+  "request": {
+    "model": "gpt-6-luna",
+    "messages": [
+      {
+        "role": "user",
+        "content": "the login test is failing, fix it"
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_3lCWRifmDrGgNDAQO8n9jgdy",
+            "type": "function",
+            "function": {
+              "name": "run_command",
+              "arguments": "{\"command\":\"ls -la\"}"
+            }
+          }
+        ],
+        "refusal": null,
+        "annotations": []
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_3lCWRifmDrGgNDAQO8n9jgdy",
+        "content": "total 96\ndrwxr-xr-x@  7 bulentturkmen  staff    224 Dec 31 10:54 .\ndrwxr-xr-x@  3 bulentturkmen  staff     96 Dec 31 13:21 ..\n-rw-r--r--@  1 bulentturkmen  staff    264 Dec 31 13:04 auth.js\n-rw-r--r--@  1 bulentturkmen  staff    425 Dec 31 10:50 login.test.js\ndrwxr-xr-x@ 36 bulentturkmen  staff   1152 Dec 31 10:55 node_modules\n-rw-r--r--@  1 bulentturkmen  staff  36802 Dec 31 10:54 package-lock.json\n-rw-r--r--@  1 bulentturkmen  staff    153 Dec 31 10:50 package.json\n"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "description": "Read the full contents of a file.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "edit_file",
+          "description": "Replace old_text with new_text in a file.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "old_text": {
+                "type": "string"
+              },
+              "new_text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "old_text",
+              "new_text"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "run_command",
+          "description": "Run a shell command and return its output.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "command"
+            ]
+          }
+        }
+      }
+    ],
+    "reasoning_effort": "none"
+  },
+  "response": {
+    "id": "chatcmpl-F19SBmZ1XUOzokVGJORcfvN3PCEUh",
+    "object": "chat.completion",
+    "created": 1798719711,
+    "model": "gpt-6-luna",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_tM4ygGi5gzlSMvv4zf4ewZKe",
+              "type": "function",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"auth.js\"}"
+              }
+            },
+            {
+              "id": "call_6gtcP6rXp7Nw6lc0cKT0al4r",
+              "type": "function",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"login.test.js\"}"
+              }
+            },
+            {
+              "id": "call_WU7aIjOjlABVobzPa2mKnvye",
+              "type": "function",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"package.json\"}"
+              }
+            }
+          ],
+          "refusal": null,
+          "annotations": []
+        },
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 427,
+      "completion_tokens": 65,
+      "total_tokens": 492,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": null
+  }
+}

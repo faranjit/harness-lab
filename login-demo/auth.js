@@ -3,7 +3,7 @@ const USERS = {
 };
 
 export function login(email, password) {
-  const normalized = email.trim().toLowerCase();
+  const normalized = email.trim();   
   if (USERS[normalized] !== password) {
         return { status: 401 };
   }

@@ -1,0 +1,1 @@
+Fixed `login()` to normalize email addresses to lowercase before checking credentials. The login test now passes, and both tests are green.

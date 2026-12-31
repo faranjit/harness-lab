@@ -1,0 +1,1 @@
+Fixed `login()` to trim and lowercase the email before looking it up. `npm test` now passes all tests.

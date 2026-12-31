@@ -1,0 +1,1 @@
+Fixed login email normalization in `auth.js` by trimming whitespace and lowercasing the address before looking it up. The login tests now pass.
